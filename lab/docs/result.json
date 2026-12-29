@@ -1,0 +1,56 @@
+{
+  "cleanup": "owned processes reaped, listener unreachable, private temporary directory removed",
+  "openssh": "OpenSSH_10.0p2",
+  "preflight": [
+    {
+      "activated": true,
+      "candidate": "valid",
+      "mismatched_fields": [],
+      "policy": "pass",
+      "syntax": "pass"
+    },
+    {
+      "activated": false,
+      "candidate": "wildcard-listener",
+      "mismatched_fields": [
+        "listenaddress"
+      ],
+      "policy": "refused",
+      "syntax": "pass"
+    },
+    {
+      "activated": false,
+      "candidate": "password-enabled",
+      "mismatched_fields": [
+        "passwordauthentication"
+      ],
+      "policy": "refused",
+      "syntax": "pass"
+    },
+    {
+      "activated": false,
+      "candidate": "forwarding-enabled",
+      "mismatched_fields": [
+        "allowtcpforwarding",
+        "disableforwarding"
+      ],
+      "policy": "refused",
+      "syntax": "pass"
+    },
+    {
+      "activated": false,
+      "candidate": "syntax-error",
+      "policy": "not-run",
+      "syntax": "refused"
+    }
+  ],
+  "runtime": {
+    "approved_generated_key": "authenticated-no-session",
+    "direct_tcpip_forward": "denied",
+    "exact_loopback_listener": "pass",
+    "mismatched_pinned_host_key": "denied-before-auth",
+    "remote_tcpip_forward": "denied",
+    "unknown_generated_key": "denied"
+  },
+  "scope": "unprivileged disposable OpenSSH, no production config, no Fedora SELinux or Tor validation"
+}
